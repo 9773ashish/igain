@@ -3,53 +3,110 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>i-Gain-ER-S | Weight Supplement</title>
+    <title>i-Gain-ER-S | Ayurvedic Weight Supplement</title>
     <style>
-        body { font-family: 'Arial', sans-serif; margin: 0; padding: 0; background: #f4f4f4; color: #333; }
-        .header-offer { background: #d4af37; color: white; text-align: center; padding: 10px; font-weight: bold; text-transform: uppercase; }
-        .promo-bar { background: #000; color: #fbff00; text-align: center; padding: 5px; font-size: 14px; }
-        .container { max-width: 1000px; margin: 20px auto; background: white; padding: 20px; display: flex; flex-wrap: wrap; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
-        .product-img { flex: 1; min-width: 300px; padding: 10px; }
-        .product-img img { width: 100%; border-radius: 5px; }
-        .product-info { flex: 1; min-width: 300px; padding: 20px; }
-        .title { font-size: 28px; font-weight: bold; color: #4b5320; margin-bottom: 5px; }
-        .ingredients { color: #666; font-size: 16px; margin-bottom: 15px; }
-        .rating { color: #f39c12; font-size: 18px; margin-bottom: 10px; }
-        .price { font-size: 24px; font-weight: bold; color: #000; }
-        .old-price { text-decoration: line-through; color: #888; margin-left: 10px; font-size: 18px; }
-        .timer-box { background: #d4af37; color: #000; padding: 5px 15px; display: inline-block; border-radius: 4px; font-weight: bold; margin-top: 10px; }
-        .features { list-style: none; padding: 0; margin-top: 20px; }
-        .features li { margin-bottom: 10px; display: flex; align-items: center; font-size: 15px; }
-        .features li::before { content: '✅'; margin-right: 10px; }
-        .order-btn { background: #7a8a1d; color: white; text-align: center; padding: 15px; display: block; text-decoration: none; font-size: 20px; font-weight: bold; border-radius: 5px; margin-top: 20px; }
+        :root { --primary-yellow: #fbff00; --dark-green: #4b5320; --gold: #d4af37; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; background: #fff; color: #333; line-height: 1.6; }
+        
+        /* Top Bars */
+        .top-btn { background: var(--gold); color: white; text-align: center; padding: 12px; font-weight: bold; text-transform: uppercase; cursor: pointer; }
+        .promo-bar { background: #000; color: var(--primary-yellow); text-align: center; padding: 8px; font-size: 14px; font-weight: bold; overflow: hidden; white-space: nowrap; }
+
+        /* Main Container */
+        .main-container { max-width: 1100px; margin: auto; display: flex; flex-wrap: wrap; gap: 20px; padding: 20px; }
+        .product-gallery { flex: 1; min-width: 350px; }
+        .product-gallery img { width: 100%; border: 1px solid #ddd; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        
+        .product-details { flex: 1.2; min-width: 350px; }
+        .brand-name { font-size: 32px; font-weight: 800; color: var(--dark-green); margin: 0; }
+        .sub-title { color: #666; font-size: 18px; margin-bottom: 10px; }
+        .rating { color: #f39c12; font-size: 20px; margin: 10px 0; }
+        .price-section { font-size: 28px; font-weight: bold; display: flex; align-items: center; gap: 15px; margin: 15px 0; }
+        .old-price { text-decoration: line-through; color: #999; font-size: 20px; }
+        
+        .timer-box { background: var(--gold); color: #000; padding: 8px 20px; display: inline-block; border-radius: 5px; font-weight: bold; margin-bottom: 20px; }
+
+        /* Feature List */
+        .features-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 20px; }
+        .feature-item { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 500; background: #f9f9f9; padding: 10px; border-radius: 8px; border-left: 4px solid var(--gold); }
+        .feature-icon { background: var(--gold); color: #fff; border-radius: 50%; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; font-size: 12px; }
+
+        /* Sticky Order Button */
+        .order-now-btn { background: var(--dark-green); color: white; text-align: center; padding: 18px; display: block; text-decoration: none; font-size: 22px; font-weight: bold; border-radius: 8px; margin-top: 30px; border-bottom: 4px solid #2d3314; transition: 0.3s; }
+        .order-now-btn:hover { transform: scale(1.02); }
+
+        /* Sale Notification Popup */
+        #sale-popup { position: fixed; bottom: 20px; left: 20px; background: white; padding: 10px 20px; border-radius: 50px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); display: flex; align-items: center; gap: 12px; font-size: 14px; border: 1px solid #eee; z-index: 999; animation: slideIn 0.5s ease-out; display: none; }
+        @keyframes slideIn { from { transform: translateX(-100%); } to { transform: translateX(0); } }
+        
+        @media (max-width: 768px) { .features-grid { grid-template-columns: 1fr; } .main-container { padding: 10px; } }
     </style>
 </head>
 <body>
 
-<div class="header-offer">Order Now</div>
-<div class="promo-bar">🔥 SPECIAL OFFER BUY 2 GET 1 FREE 🔥</div>
+<div class="top-btn">Order Now</div>
+<marquee class="promo-bar">🔥 SPECIAL OFFER BUY 2 GET 1 FREE 🔥 SPECIAL OFFER BUY 2 GET 1 FREE 🔥</marquee>
 
-<div class="container">
-    <div class="product-img">
-        <img src="https://via.placeholder.com/500x500?text=Product+Image" alt="i-Gain Supplement">
+<div class="main-container">
+    <div class="product-gallery">
+        <img src="https://i-gain-er-s.shop/cdn/shop/files/Main_product.jpg" alt="i-Gain Product">
     </div>
-    <div class="product-info">
-        <div class="title">i-Gain-ER-S | 65 gm Powder</div>
-        <div class="ingredients">Ashwagandha, Amla, Narkachoor + 6 other herbs</div>
-        <div class="rating">4.2 ★★★★☆ <span style="color:#2980b9; font-size: 14px;">311+ reviews</span></div>
-        <div class="price">₹1499.00 <span class="old-price">₹2100.00</span></div>
-        <div class="timer-box">⌛ Limited Offer 04:47</div>
-        
-        <ul class="features">
-            <li>स्वस्थ भूख को बढ़ावा देता है</li>
-            <li>स्वस्थ शरीर की ताकत बढ़ाने में मदद करता है</li>
-            <li>प्राकृतिक वजन बढ़ाने में सहायक</li>
-            <li>आयुष लाइसेंस प्राप्त फॉर्मुलेशन</li>
-        </ul>
 
-        <a href="https://wa.me/YOURNUMBER" class="order-btn">Order Now</a>
+    <div class="product-details">
+        <h1 class="brand-name">i-Gain-ER-S | 65 gm Powder</h1>
+        <p class="sub-title">Ashwagandha, Amla, Narkachoor + 6 other herbs</p>
+        
+        <div class="rating">4.2 ★★★★☆ <span style="color:#2980b9; font-size: 14px; cursor: pointer;">311+ reviews</span></div>
+        
+        <div class="price-section">
+            ₹1499.00 <span class="old-price">₹2100.00</span>
+        </div>
+        
+        <div class="timer-box">⌛ Limited Offer <span id="timer">04:55</span></div>
+
+        <div class="features-grid">
+            <div class="feature-item">स्वस्थ भूख को बढ़ावा देता है</div>
+            <div class="feature-item">स्वस्थ शरीर की ताकत बढ़ाता है</div>
+            <div class="feature-item">प्राकृतिक वजन बढ़ाता है</div>
+            <div class="feature-item">पाचन में सहायता देता है</div>
+            <div class="feature-item">आयुष-लाइसेंस प्राप्त फॉर्मूलेशन</div>
+            <div class="feature-item">100% आयुर्वेदिक जड़ी बूटियाँ</div>
+        </div>
+
+        <a href="https://wa.me/91XXXXXXXXXX?text=I%20want%20to%20order%20i-Gain" class="order-now-btn">Order Now</a>
     </div>
 </div>
+
+<div id="sale-popup">
+    <span style="font-size: 20px;">🔔</span>
+    <div><strong><span id="buyer-name">Rohit</span></strong> ne abhi <br><small><span id="buyer-city">Jaipur</span> se order kiya</small></div>
+</div>
+
+<script>
+    // 1. Timer Logic
+    let time = 295; 
+    const timerEl = document.getElementById('timer');
+    setInterval(() => {
+        let mins = Math.floor(time / 60);
+        let secs = time % 60;
+        timerEl.innerHTML = `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+        if(time > 0) time--;
+    }, 1000);
+
+    // 2. Sale Notification Logic
+    const names = ["Dheeraj", "Amit", "Sandeep", "Vikram", "Rahul", "Priya"];
+    const cities = ["Delhi", "Mumbai", "Patna", "Lucknow", "Indore", "Jaipur"];
+    const popup = document.getElementById('sale-popup');
+    
+    function showPopup() {
+        document.getElementById('buyer-name').innerText = names[Math.floor(Math.random()*names.length)];
+        document.getElementById('buyer-city').innerText = cities[Math.floor(Math.random()*cities.length)];
+        popup.style.display = 'flex';
+        setTimeout(() => { popup.style.display = 'none'; }, 5000);
+    }
+    setInterval(showPopup, 12000);
+    setTimeout(showPopup, 3000);
+</script>
 
 </body>
 </html>
